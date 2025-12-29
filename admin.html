@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Murugar Kovil</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="hero2.png">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+            margin-top: 70px;
+        }
+
+        .admin-sidebar {
+            background: #fff;
+            border-right: 1px solid #eee;
+            padding: 2rem 1rem;
+        }
+
+        .admin-content {
+            padding: 2rem;
+            background: #f9f9f9;
+        }
+
+        .tab-link {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .tab-link:hover,
+        .tab-link.active {
+            background: var(--gold);
+            color: var(--deep-red);
+        }
+
+        .data-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #888;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                display: flex;
+                overflow-x: auto;
+                padding: 1rem;
+                gap: 10px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .admin-sidebar h3 {
+                display: none;
+            }
+
+            .tab-link {
+                white-space: nowrap;
+            }
+        }
+
+        /* Modal / Form Overlay */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+    </style>
+</head>
+
+<body>
+    <main id="app-content">
+        <nav>
+            <div class="logo"><span class="gradient-text">🕉️ Admin Portal</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Live Site</a></li>
+                <li><button onclick="handleLogout()"
+                        style="background:none; border:none; cursor:pointer; font-weight:600;">Logout</button></li>
+            </ul>
+        </nav>
+
+        <!-- Login Overlay -->
+        <div id="login-screen"
+            style="position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:3000; display:flex; align-items:center; justify-content:center;">
+            <div class="data-card" style="width:100%; max-width:400px; text-align:center;">
+                <h2 class="devotional-font">Temple Admin Login</h2>
+                <div class="form-group" style="margin-top:2rem; text-align:left;">
+                    <label>Username</label>
+                    <input type="text" id="user-input" placeholder="username">
+                </div>
+                <div class="form-group" style="margin-top:1rem; text-align:left;">
+                    <label>Password</label>
+                    <input type="password" id="pass-input" placeholder="password">
+                </div>
+                <button onclick="handleLogin()" class="btn btn-primary"
+                    style="width:100%; margin-top:2rem;">Login</button>
+            </div>
+        </div>
+
+        <div class="admin-layout" id="dashboard" style="display:none;">
+            <aside class="admin-sidebar">
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem;">Dashboard</h3>
+                <a href="#" class="tab-link active" data-content="pooja">Pooja Schedule</a>
+                <a href="#" class="tab-link" data-content="festivals">Festivals</a>
+                <a href="#" class="tab-link" data-content="history">Temple History</a>
+                <a href="#" class="tab-link" data-content="gallery">Media Gallery</a>
+            </aside>
+
+            <main class="admin-content">
+                <div id="content-pooja" class="admin-section">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                        <h2>Quick Manage: Pooja</h2>
+                        <button class="btn btn-primary" onclick="toggleModal('modal-pooja')">+ Add New</button>
+                    </div>
+                    <div class="data-card">
+                        <table id="table-pooja">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Time</th>
+                                    <th>Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-pooja"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="content-festivals" class="admin-section" style="display:none;">
+                    <h2>Manage Festivals</h2>
+                    <div class="data-card">
+                        <form id="fest-form" style="margin-bottom:2rem;">
+                            <div class="form-grid">
+                                <div class="form-group"><label>Festival Name</label><input type="text" id="f-name"
+                                        required>
+                                </div>
+                                <div class="form-group"><label>Date</label><input type="date" id="f-date" required>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top:1rem;">
+                                <label>Festival Image (URL or Upload)</label>
+                                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                                    <button type="button" id="f-btn-mode-url" class="btn active"
+                                        style="flex:1; padding:8px; font-size:0.8rem;"
+                                        onclick="setFestMediaMode('url')">Link/URL</button>
+                                    <button type="button" id="f-btn-mode-file" class="btn"
+                                        style="flex:1; padding:8px; font-size:0.8rem;"
+                                        onclick="setFestMediaMode('file')">Upload Image</button>
+                                </div>
+                                <input type="text" id="f-url" placeholder="https://example.com/image.jpg">
+                                <input type="file" id="f-file" style="display:none;" accept="image/*">
+                            </div>
+                            <div class="form-group" style="margin-top:1rem;"><label>Description</label><textarea
+                                    id="f-desc" rows="3"></textarea></div>
+                            <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Save
+                                Festival</button>
+                        </form>
+                        <table id="table-fest">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-fest"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="content-history" class="admin-section" style="display:none;">
+                    <h2>Edit Temple History</h2>
+                    <div class="data-card">
+                        <textarea id="history-box"
+                            style="width:100%; height:400px; padding:1.5rem; line-height:1.6; border-radius:10px; border:1px solid #eee;"></textarea>
+                        <button onclick="saveHistory()" class="btn btn-primary" style="margin-top:1rem;">Update History
+                            Content</button>
+                    </div>
+                </div>
+
+                <div id="content-gallery" class="admin-section" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                        <h2>Media Management</h2>
+                        <button class="btn btn-primary" onclick="toggleModal('modal-media')">+ Add New Media</button>
+                    </div>
+                    <div class="data-card">
+                        <table id="table-media">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>URL Preview</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-media"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modal-media" class="modal">
+        <div class="data-card" style="width:90%; max-width:500px;">
+            <h3>Add Media Asset</h3>
+            <div class="form-group" style="margin-top:1rem;">
+                <label>Asset Title</label>
+                <input type="text" id="m-title" placeholder="e.g. Temple Gopuram">
+            </div>
+            <div class="form-group" style="margin-top:1rem;">
+                <label>Media Asset (Upload or Enter URL)</label>
+                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                    <button id="btn-mode-url" class="btn active" style="flex:1; padding:8px; font-size:0.8rem;"
+                        onclick="setMediaMode('url')">Link/URL</button>
+                    <button id="btn-mode-file" class="btn" style="flex:1; padding:8px; font-size:0.8rem;"
+                        onclick="setMediaMode('file')">Upload File</button>
+                </div>
+                <input type="text" id="m-url" placeholder="https://example.com/asset.jpg">
+                <input type="file" id="m-file" style="display:none;" accept="image/*,video/*">
+            </div>
+            <div class="form-grid" style="margin-top:1rem;">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="m-type">
+                        <option value="image">Image</option>
+                        <option value="video">Video</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="m-category">
+                        <option value="murugar">Murugar Portrait</option>
+                        <option value="temple">Temple Architecture</option>
+                        <option value="festival">Festivals / Events</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top:2rem; display:flex; gap:1rem;">
+                <button onclick="saveMedia();" class="btn btn-primary" style="flex:1;">Save Asset</button>
+                <button onclick="toggleModal('modal-media')"
+                    style="flex:1; background:#eee; border:none; border-radius:30px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div id="modal-pooja" class="modal">
+        <div class="data-card" style="width:90%; max-width:500px;">
+            <h3>Add Pooja Timing</h3>
+            <div class="form-group" style="margin-top:1rem;">
+                <label>Pooja Name</label>
+                <input type="text" id="p-name" placeholder="e.g. Abhishekam">
+            </div>
+            <div class="form-grid" style="margin-top:1rem;">
+                <div class="form-group"><label>Time</label><input type="text" id="p-time" placeholder="06:00 AM"></div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="p-cat">
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Evening">Evening</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top:2rem; display:flex; gap:1rem;">
+                <button onclick="savePooja();" class="btn btn-primary" style="flex:1;">Save</button>
+                <button onclick="toggleModal('modal-pooja')"
+                    style="flex:1; background:#eee; border:none; border-radius:30px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, showMessage } from './main.js';
+
+        // Auth
+        window.handleLogin = () => {
+            const u = document.getElementById('user-input').value;
+            const p = document.getElementById('pass-input').value;
+            if (u === 'admin' && p === 'murugar123') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'grid';
+                initDashboard();
+            } else {
+                showMessage("Invalid Credentials", "error");
+            }
+        };
+
+        window.handleLogout = () => {
+            if (typeof Router !== 'undefined') {
+                Router.navigate('index.html');
+            } else {
+                location.href = 'index.html';
+            }
+        };
+
+        // Tab Switching
+        const links = document.querySelectorAll('.tab-link');
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+                document.getElementById(`content-${link.dataset.content}`).style.display = 'block';
+                if (link.dataset.content === 'pooja') renderPooja();
+                if (link.dataset.content === 'festivals') renderFestivals();
+                if (link.dataset.content === 'history') loadHistory();
+                if (link.dataset.content === 'gallery') renderMedia();
+            });
+        });
+
+        // Initialize Data
+        const initDashboard = () => {
+            renderPooja();
+            renderFestivals();
+            loadHistory();
+            renderMedia();
+        };
+
+        // Pooja Logic
+        window.toggleModal = (id) => {
+            const m = document.getElementById(id);
+            m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+        };
+
+        window.renderPooja = () => {
+            const data = db.get('pooja_timings');
+            const body = document.getElementById('body-pooja');
+            body.innerHTML = data.map(p => `
+                <tr>
+                    <td><strong>${p.name}</strong></td>
+                    <td>${p.time}</td>
+                    <td><span class="badge" style="background:#fff3e0; color:#e65100;">${p.category}</span></td>
+                    <td><button onclick="deletePooja(${p.id})" style="color:red; border:none; background:none; cursor:pointer;">Delete</button></td>
+                </tr>
+            `).join('');
+        };
+
+        window.savePooja = () => {
+            const name = document.getElementById('p-name').value;
+            const time = document.getElementById('p-time').value;
+            const category = document.getElementById('p-cat').value;
+
+            if (!name || !time) {
+                showMessage("Please fill required fields", "error");
+                return;
+            }
+
+            const data = db.get('pooja_timings');
+            data.push({ id: Date.now(), name, time, category });
+            if (db.set('pooja_timings', data)) {
+                showMessage("Pooja timing saved!", "success");
+                toggleModal('modal-pooja');
+                renderPooja();
+            }
+        };
+
+        window.deletePooja = (id) => {
+            if (!confirm("Are you sure?")) return;
+            const data = db.get('pooja_timings').filter(x => x.id !== id);
+            db.set('pooja_timings', data);
+            renderPooja();
+        };
+
+        // Festival Image Mode
+        let festMediaMode = 'url';
+        window.setFestMediaMode = (mode) => {
+            festMediaMode = mode;
+            document.getElementById('f-url').style.display = mode === 'url' ? 'block' : 'none';
+            document.getElementById('f-file').style.display = mode === 'file' ? 'block' : 'none';
+            document.getElementById('f-btn-mode-url').classList.toggle('active', mode === 'url');
+            document.getElementById('f-btn-mode-file').classList.toggle('active', mode === 'file');
+        };
+
+        // Festival Logic
+        document.getElementById('fest-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('f-name').value;
+            const date = document.getElementById('f-date').value;
+            const desc = document.getElementById('f-desc').value;
+            let imageUrl = document.getElementById('f-url').value;
+            const fileInput = document.getElementById('f-file');
+
+            if (!name || !date) return showMessage("Missing Name or Date", "error");
+
+            if (festMediaMode === 'file' && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                imageUrl = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const data = db.get('festivals');
+            data.push({ id: Date.now(), name, date, description: desc, imageUrl });
+            if (db.set('festivals', data)) {
+                showMessage("Festival Added", "success");
+                e.target.reset();
+                renderFestivals();
+            }
+        });
+
+        window.renderFestivals = () => {
+            const data = db.get('festivals');
+            document.getElementById('body-fest').innerHTML = data.map(f => `
+                <tr>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            ${f.imageUrl ? `<img src="${f.imageUrl}" style="width:40px; height:30px; border-radius:4px; object-fit:cover;">` : `<div style="width:40px; height:30px; background:#ddd; border-radius:4px;"></div>`}
+                            <strong>${f.name}</strong>
+                        </div>
+                    </td>
+                    <td>${f.date}</td>
+                    <td><button onclick="deleteFest(${f.id})" style="color:red; border:none; background:none; cursor:pointer;">Delete</button></td>
+                </tr>
+            `).join('');
+        };
+
+        window.deleteFest = (id) => {
+            const data = db.get('festivals').filter(x => x.id !== id);
+            db.set('festivals', data);
+            renderFestivals();
+        };
+
+        // Media Mode Toggle
+        let mediaMode = 'url';
+        window.setMediaMode = (mode) => {
+            mediaMode = mode;
+            document.getElementById('m-url').style.display = mode === 'url' ? 'block' : 'none';
+            document.getElementById('m-file').style.display = mode === 'file' ? 'block' : 'none';
+            document.getElementById('btn-mode-url').classList.toggle('active', mode === 'url');
+            document.getElementById('btn-mode-file').classList.toggle('active', mode === 'file');
+        };
+
+        // Media Logic
+        window.renderMedia = () => {
+            const data = db.get('media');
+            const body = document.getElementById('body-media');
+            body.innerHTML = data.map(m => {
+                const isYouTube = m.type === 'video' && (m.url.includes('youtube.com') || m.url.includes('youtu.be'));
+                let thumbUrl = m.url;
+                if (isYouTube) {
+                    let videoId = '';
+                    if (m.url.includes('v=')) videoId = m.url.split('v=')[1].split('&')[0];
+                    else if (m.url.includes('youtu.be/')) videoId = m.url.split('youtu.be/')[1].split('?')[0];
+                    thumbUrl = `https://img.youtube.com/vi/${videoId}/default.jpg`;
+                }
+
+                return `
+                <tr>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="window.openLightbox('${m.url}', '${m.type}')">
+                            <img src="${m.type === 'image' ? m.url : thumbUrl}" style="width:50px; height:40px; border-radius:4px; object-fit:cover; background:#ddd;">
+                            <strong>${m.title}</strong>
+                        </div>
+                    </td>
+                    <td><span class="badge" style="background:#e3f2fd; color:#1565c0;">${m.type}</span></td>
+                    <td>${m.category}</td>
+                    <td><button class="btn" style="padding:5px 10px; font-size:0.75rem;" onclick="window.openLightbox('${m.url}', '${m.type}')">Preview</button></td>
+                    <td><button onclick="deleteMedia(${m.id})" style="color:red; border:none; background:none; cursor:pointer;">Remove</button></td>
+                </tr>
+            `;
+            }).join('');
+        };
+
+        window.saveMedia = async () => {
+            const title = document.getElementById('m-title').value;
+            let url = document.getElementById('m-url').value;
+            const fileInput = document.getElementById('m-file');
+            const type = document.getElementById('m-type').value;
+            const category = document.getElementById('m-category').value;
+
+            if (!title) {
+                showMessage("Title is required", "error");
+                return;
+            }
+
+            if (mediaMode === 'file' && fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                // Base64 conversion for small demo files
+                url = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            if (!url) {
+                showMessage("Media Source (URL or File) is required", "error");
+                return;
+            }
+
+            const data = db.get('media');
+            data.push({ id: Date.now(), title, url, type, category });
+            if (db.set('media', data)) {
+                showMessage("Media asset added!", "success");
+                toggleModal('modal-media');
+                renderMedia();
+                // Reset inputs
+                document.getElementById('m-title').value = '';
+                document.getElementById('m-url').value = '';
+                fileInput.value = '';
+            }
+        };
+
+        window.deleteMedia = (id) => {
+            if (!confirm("Remove this media asset?")) return;
+            const data = db.get('media').filter(x => x.id !== id);
+            db.set('media', data);
+            renderMedia();
+        };
+
+        // History
+        window.loadHistory = () => {
+            const h = db.get('temple_history');
+            document.getElementById('history-box').value = h.content || '';
+        };
+
+        window.saveHistory = () => {
+            const val = document.getElementById('history-box').value;
+            if (db.set('temple_history', { content: val })) {
+                showMessage("History Updated Successfully", "success");
+            }
+        };
+    </script>
+</body>
+
+</html>

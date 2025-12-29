@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Karma:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+    --saffron: #FF9933;
+    --deep-red: #8B0000;
+    --cream: #FFFBF0;
+    --text-main: #3E2723;
+    --glass: rgba(255, 255, 255, 0.9);
+    --shadow: 0 10px 40px rgba(139, 0, 0, 0.15);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --border-radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--cream);
+    /* Subtle religious/traditional pattern */
+    background-image:
+        radial-gradient(var(--saffron) 0.5px, transparent 0.5px),
+        radial-gradient(var(--saffron) 0.5px, var(--cream) 0.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.devotional-font {
+    font-family: 'Karma', serif;
+    color: var(--deep-red);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--deep-red), var(--saffron));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--deep-red);
+    background: rgba(255, 215, 0, 0.2);
+}
+
+/* Lang Switcher */
+.lang-switcher button {
+    background: white;
+    border: 1px solid var(--gold);
+    color: var(--deep-red);
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.lang-switcher button.active {
+    background: var(--gold);
+    color: var(--deep-red);
+}
+
+/* Content Container */
+.page-container {
+    max-width: 1100px;
+    margin: 100px auto 60px;
+    padding: 3rem;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, var(--gold), var(--saffron), var(--gold));
+}
+
+/* Hero Section (only for home) */
+.hero {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(139, 0, 0, 0.4)), url('hero.png') center/cover;
+    color: white;
+    margin-top: 0;
+    border-bottom: 5px solid var(--gold);
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    color: var(--gold);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Cards & Lists */
+.devotional-card {
+    background: white;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.devotional-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.badge-gold {
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    color: var(--deep-red);
+    padding: 6px 18px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--deep-red), var(--saffron));
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.5);
+}
+
+/* Footer */
+footer {
+    background: var(--deep-red);
+    color: var(--cream);
+    padding: 4rem 10% 2rem;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gold);
+}
+
+/* Music Toggle Button */
+#music-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 2000;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#music-toggle.playing {
+    background: var(--saffron);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 153, 51, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(255, 153, 51, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 153, 51, 0);
+    }
+}
+
+/* Lightbox */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.lightbox-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    z-index: 10001;
+    line-height: 1;
+}
+
+/* Grid Layouts for SPA Components */
+.pooja-grid,
+.festivals-grid,
+.media-grid,
+.murugar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Gallery & Media Items */
+.media-item,
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #f0f0f0;
+}
+
+.gallery-item {
+    aspect-ratio: 3/4;
+}
+
+.media-item:hover,
+.gallery-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow);
+}
+
+.media-item img,
+.media-item video,
+.gallery-item img,
+.gallery-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay,
+.img-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    padding: 20px 15px 10px;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+}
+
+.img-caption {
+    background: linear-gradient(transparent, rgba(139, 0, 0, 0.9));
+}
+
+/* Festival Cards */
+.festival-card {
+    background: white;
+    border-radius: 15px;
+    border-top: 5px solid var(--saffron);
+    box-shadow: 0 10px 30px rgba(139, 0, 0, 0.08);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.festival-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .page-container {
+        padding: 2rem 1.5rem;
+        margin: 80px 15px 40px;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    #music-toggle {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+}

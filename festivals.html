@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Festivals | Arulmigu Murugar Kovil</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="hero2.png">
+    <style>
+        .festivals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <span class="gradient-text">🕉️ <span data-t="welcome_title">அருள்மிகு முருகன் கோவில்</span></span>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <div class="lang-switcher"></div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-t="home">முகப்பு</a></li>
+                <li><a href="history.html" data-t="history">வரலாறு</a></li>
+                <li><a href="pooja.html" data-t="pooja">பூஜை</a></li>
+                <li><a href="festivals.html" data-t="festivals">திருவிழாக்கள்</a></li>
+                <li><a href="murugar-gallery.html" data-t="murugar_images">முருகன் படங்கள்</a></li>
+                <li><a href="gallery.html" data-t="media">ஊடகம்</a></li>
+                <li><a href="admin.html" data-t="admin">நிர்வாகம்</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <div class="page-container">
+            <h2 class="section-title" data-t="festivals_page_title">வரவிருக்கும் திருவிழாக்கள்</h2>
+            <div class="festivals-grid" id="festivals-list">
+                <!-- Content loaded via JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Arulmigu Murugar Kovil. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
